@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Le modèle OSI</title>
+    <!-- Ce style est retiré à l'import : la leçon prend la mise en page de CoreLab -->
+    <style>
+        body { font-family: Georgia, serif; color: darkblue; }
+    </style>
+</head>
+<body>
+    <h1>Le modèle OSI</h1>
+
+    <p>
+        Le <strong>modèle OSI</strong> (Open Systems Interconnection) décrit comment deux machines
+        communiquent sur un réseau. Il découpe la communication en <em>7 couches</em> :
+        chaque couche a un rôle précis et ne parle qu'avec la couche du dessus et celle du dessous.
+    </p>
+
+    <h2>Les 7 couches</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>N°</th>
+                <th>Couche</th>
+                <th>Rôle</th>
+                <th>Exemples</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>7</td><td>Application</td><td>Services utilisés par les programmes</td><td>HTTP, SMTP, DNS</td></tr>
+            <tr><td>6</td><td>Présentation</td><td>Format et chiffrement des données</td><td>TLS, JPEG</td></tr>
+            <tr><td>5</td><td>Session</td><td>Ouverture et fermeture des échanges</td><td>RPC</td></tr>
+            <tr><td>4</td><td>Transport</td><td>Découpage en segments, fiabilité</td><td>TCP, UDP</td></tr>
+            <tr><td>3</td><td>Réseau</td><td>Adressage et routage des paquets</td><td>IP, ICMP</td></tr>
+            <tr><td>2</td><td>Liaison</td><td>Envoi des trames sur le réseau local</td><td>Ethernet, Wi-Fi</td></tr>
+            <tr><td>1</td><td>Physique</td><td>Transmission des bits</td><td>Câble, fibre, ondes</td></tr>
+        </tbody>
+    </table>
+
+    <h2>À retenir</h2>
+    <ul>
+        <li>Les couches <strong>1 à 4</strong> transportent les données.</li>
+        <li>Les couches <strong>5 à 7</strong> concernent l'application.</li>
+        <li>À l'envoi, chaque couche ajoute un en-tête : c'est l'<em>encapsulation</em>.</li>
+    </ul>
+
+    <h2>Un moyen mnémotechnique</h2>
+    <blockquote>
+        « <strong>P</strong>our <strong>L</strong>e <strong>R</strong>éseau, <strong>T</strong>out
+        <strong>S</strong>e <strong>P</strong>asse <strong>A</strong>utomatiquement »
+        (Physique, Liaison, Réseau, Transport, Session, Présentation, Application).
+    </blockquote>
+
+    <h2>Pour aller plus loin</h2>
+    <ol>
+        <li>Comparer le modèle OSI au modèle TCP/IP, qui n'a que 4 couches.</li>
+        <li>Observer les couches d'un vrai échange avec
+            <a href="https://www.wireshark.org/">Wireshark</a>.</li>
+    </ol>
+</body>
+</html>

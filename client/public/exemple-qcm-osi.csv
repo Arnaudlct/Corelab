@@ -1,0 +1,11 @@
+﻿question;A;B;C;D;reponses
+Combien de couches compte le modèle OSI ?;4;5;7;9;C
+Que signifie OSI ?;Open Systems Interconnection;Online Server Internet;Open Software Integration;Operating System Interface;A
+Quelle est la couche 1 du modèle OSI ?;Application;Physique;Réseau;Transport;B
+À quelle couche appartient le protocole IP ?;Liaison;Transport;Réseau;Session;C
+Quels protocoles appartiennent à la couche Transport ?;TCP;UDP;HTTP;Ethernet;A,B
+Quels protocoles appartiennent à la couche Application ?;HTTP;SMTP;DNS;IP;A,B,C
+Quel est le rôle de la couche Liaison ?;Envoyer les trames sur le réseau local;Chiffrer les données;Choisir le chemin des paquets;Afficher la page web;A
+Quelle couche s'occupe du format et du chiffrement des données ?;Session;Présentation;Application;Physique;B
+Comment appelle-t-on l'ajout d'un en-tête par chaque couche à l'envoi ?;La compression;Le routage;L'encapsulation;La segmentation;C
+Combien de couches compte le modèle TCP/IP ?;4;7;3;;A

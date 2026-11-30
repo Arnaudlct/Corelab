@@ -1,0 +1,1 @@
+ALTER TABLE class ADD description text;

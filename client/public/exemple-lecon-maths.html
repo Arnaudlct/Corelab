@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Le théorème de Pythagore</title>
+    <!-- Ce style est retiré à l'import : la leçon prend la mise en page de CoreLab -->
+    <style>
+        body { font-family: Georgia, serif; }
+    </style>
+</head>
+<body>
+    <h1>Le théorème de Pythagore</h1>
+
+    <p>
+        Le <strong>théorème de Pythagore</strong> relie les longueurs des trois côtés d'un
+        <em>triangle rectangle</em>. Il permet de calculer la longueur d'un côté quand on connaît
+        les deux autres, ou de vérifier si un triangle est rectangle.
+    </p>
+
+    <h2>Vocabulaire</h2>
+    <ul>
+        <li>Un <strong>triangle rectangle</strong> a un angle droit (90°).</li>
+        <li>L'<strong>hypoténuse</strong> est le côté opposé à l'angle droit. C'est toujours le plus long des trois côtés.</li>
+        <li>Les deux autres côtés forment l'angle droit.</li>
+    </ul>
+
+    <h2>Le théorème</h2>
+    <blockquote>
+        Si un triangle ABC est rectangle en A, alors BC<sup>2</sup> = AB<sup>2</sup> + AC<sup>2</sup>.
+    </blockquote>
+    <p>
+        Autrement dit : le carré de l'hypoténuse est égal à la somme des carrés des deux autres côtés.
+    </p>
+
+    <h2>Calculer l'hypoténuse</h2>
+    <p>Le triangle ABC est rectangle en A, avec AB = 3 cm et AC = 4 cm. On cherche BC.</p>
+    <ol>
+        <li>On écrit le théorème : BC<sup>2</sup> = AB<sup>2</sup> + AC<sup>2</sup></li>
+        <li>On remplace : BC<sup>2</sup> = 3<sup>2</sup> + 4<sup>2</sup> = 9 + 16 = 25</li>
+        <li>On prend la racine carrée : BC = √25 = <strong>5 cm</strong></li>
+    </ol>
+
+    <h2>Calculer un autre côté</h2>
+    <p>Le triangle DEF est rectangle en D, avec EF = 13 cm (l'hypoténuse) et DE = 5 cm. On cherche DF.</p>
+    <ol>
+        <li>On écrit le théorème : EF<sup>2</sup> = DE<sup>2</sup> + DF<sup>2</sup></li>
+        <li>On isole DF<sup>2</sup> : DF<sup>2</sup> = EF<sup>2</sup> − DE<sup>2</sup> = 169 − 25 = 144</li>
+        <li>On prend la racine carrée : DF = √144 = <strong>12 cm</strong></li>
+    </ol>
+
+    <h2>La réciproque : le triangle est-il rectangle ?</h2>
+    <p>
+        Si dans un triangle, le carré du plus grand côté est égal à la somme des carrés des deux autres,
+        alors le triangle est rectangle. Sinon, il ne l'est pas.
+    </p>
+    <table>
+        <thead>
+            <tr>
+                <th>Côtés</th>
+                <th>Plus grand côté au carré</th>
+                <th>Somme des deux autres au carré</th>
+                <th>Rectangle ?</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>6, 8, 10</td><td>100</td><td>36 + 64 = 100</td><td>Oui</td></tr>
+            <tr><td>5, 12, 13</td><td>169</td><td>25 + 144 = 169</td><td>Oui</td></tr>
+            <tr><td>4, 5, 6</td><td>36</td><td>16 + 25 = 41</td><td>Non</td></tr>
+        </tbody>
+    </table>
+
+    <h2>Les erreurs à éviter</h2>
+    <ul>
+        <li>Le théorème ne marche <strong>que</strong> pour un triangle rectangle.</li>
+        <li>L'hypoténuse est toujours seule de son côté du signe = : BC<sup>2</sup> = AB<sup>2</sup> + AC<sup>2</sup>.</li>
+        <li>Ne pas oublier la racine carrée à la fin : BC<sup>2</sup> = 25 donne BC = 5, pas 25.</li>
+    </ul>
+
+    <!-- Ce script est retiré à l'import : il ne s'exécutera jamais chez l'étudiant -->
+    <script>alert("Ce script ne doit pas s'exécuter");</script>
+</body>
+</html>

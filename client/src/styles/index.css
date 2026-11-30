@@ -1,0 +1,3718 @@
+/* Tout le CSS de CoreLab, dans un seul fichier.
+   Les parties sont dans l'ordre où Vite les assemblait avant (l'ordre compte en CSS) :
+   les styles des pages d'abord, les styles communs (dont :root et ses variables) à la fin. */
+
+/* ======================================================================
+   VUE ÉTUDIANT : Mes modules, page d'une leçon, page du QCM (aussi les cartes et barres de progression des tableaux de bord)
+   ====================================================================== */
+
+/* STUDENT MODULES PAGE (vue étudiant : « Mes modules ») */
+
+/* Réutilise depuis la partie STYLES COMMUNS (à la fin du fichier) : .classCard__avatar, .classCard--skeleton, .skeleton-line, .gridState, .pageHeading */
+
+/* Deux colonnes : modules à gauche, progression à droite (une seule colonne sur petit écran) */
+.studentModulesLayout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    align-items: start;
+    gap: 24px;
+}
+
+.studentModules {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+}
+
+.studentModule {
+    background-color: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    animation: display 0.4s ease;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.studentModule:hover {
+    border-color: var(--color-primary);
+}
+
+.studentModule[open] {
+    box-shadow: 0 8px 24px rgba(28, 92, 64, 0.08);
+}
+
+/* Le squelette de chargement n'est pas un <details> : on lui donne l'espacement à part */
+.studentModule.classCard--skeleton {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+}
+
+/* En-tête cliquable du module */
+.studentModule__head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 20px;
+    list-style: none;
+    cursor: pointer;
+}
+
+.studentModule__head::-webkit-details-marker {
+    display: none;
+}
+
+.studentModule__info {
+    flex: 1;
+    min-width: 0;
+}
+
+.leftContent .principalContent .studentModule__info h2 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.studentModule__info p {
+    margin: 4px 0 0;
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+}
+
+.studentModule__progress {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    width: 140px;
+    flex-shrink: 0;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+}
+
+.progressBar {
+    width: 100%;
+    height: 8px;
+    overflow: hidden;
+    background-color: var(--color-surface-muted);
+    border-radius: 999px;
+}
+
+.progressBar--large {
+    height: 10px;
+}
+
+.progressBar__fill {
+    height: 100%;
+    background-color: var(--color-primary);
+    border-radius: 999px;
+    transition: width 0.4s ease;
+}
+
+.studentModule__chevron {
+    flex-shrink: 0;
+    color: var(--color-text-muted);
+    transition: transform 0.2s;
+}
+
+.studentModule[open] .studentModule__chevron {
+    transform: rotate(180deg);
+}
+
+.studentModule__empty {
+    margin: 0 20px 20px;
+    padding: 12px 16px;
+    font-size: 0.9rem;
+    font-style: italic;
+    color: var(--color-text-muted);
+    background-color: var(--color-surface-muted);
+    border-radius: var(--radius);
+}
+
+/* Leçons du module */
+.lessonList {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0 20px 20px;
+    list-style: none;
+}
+
+/* Toute la ligne de la leçon est un lien vers sa page */
+.lessonList__link {
+    display: flex;
+    text-decoration: none;
+    transition: background-color 0.15s, box-shadow 0.15s;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    color: var(--color-primary);
+    background-color: var(--color-surface-muted);
+    border-radius: var(--radius);
+}
+
+.lessonList__num {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    background-color: var(--color-background);
+    border: 2px solid var(--color-primary);
+    border-radius: 999px;
+}
+
+.lessonList__link:hover,
+.lessonList__link:focus-visible {
+    background-color: var(--color-primary-soft, #eef7ea);
+    box-shadow: inset 0 0 0 1px var(--color-primary);
+    outline: none;
+}
+
+.lessonList__chevron {
+    flex-shrink: 0;
+    color: var(--color-text-muted);
+}
+
+.lessonList__check {
+    flex-shrink: 0;
+    color: var(--color-primary);
+}
+
+.lessonList__icon {
+    flex-shrink: 0;
+}
+
+/* Titre de la leçon et aperçu de son contenu */
+.lessonList__text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.lessonList__title {
+    font-weight: 500;
+    color: var(--color-text);
+    overflow-wrap: anywhere;
+}
+
+.lessonList__summary {
+    overflow: hidden;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* Leçon verrouillée : grisée et pas cliquable */
+.lessonList__link--locked {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.lessonList__link--locked:hover {
+    background-color: transparent;
+    box-shadow: none;
+}
+
+.lessonList__item--done .lessonList__title {
+    color: var(--color-text-muted);
+}
+
+.lessonStatus {
+    flex-shrink: 0;
+    padding: 2px 10px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    background-color: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+}
+
+.lessonStatus--done {
+    color: var(--color-primary);
+    background-color: var(--color-primary-light);
+    border-color: var(--color-primary-light);
+}
+
+/* Panneau de droite : progression globale et prochaine leçon */
+.moduleSidebar {
+    position: sticky;
+    top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.sideCard {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+    background-color: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+}
+
+.leftContent .principalContent .sideCard h2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
+.sideCard__percent {
+    margin: 4px 0 0;
+    font-size: 2.4rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--color-text);
+}
+
+.sideCard__percent small {
+    font-size: 1.2rem;
+    color: var(--color-text-muted);
+}
+
+.sideCard__hint {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+}
+
+.sideCard__stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.sideCard__stats div {
+    display: flex;
+    flex-direction: column;
+    padding: 10px 12px;
+    background-color: var(--color-surface-muted);
+    border-radius: var(--radius);
+}
+
+.sideCard__stats strong {
+    font-size: 1.3rem;
+    color: var(--color-primary);
+}
+
+.sideCard__stats span {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+}
+
+.nextLesson {
+    display: flex;
+    color: var(--color-text);
+    text-decoration: none;
+    transition: background-color 0.15s;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px;
+    background-color: var(--color-surface-muted);
+    border-left: 4px solid var(--color-primary);
+    border-radius: var(--radius);
+}
+
+.nextLesson:hover {
+    background-color: var(--color-primary-soft, #eef7ea);
+}
+
+.nextLesson__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
+.nextLesson__module {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+}
+
+.nextLesson p {
+    display: -webkit-box;
+    margin: 4px 0 0;
+    overflow: hidden;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+}
+
+@media (max-width: 1100px) {
+    .studentModulesLayout {
+        grid-template-columns: 1fr;
+    }
+
+    .moduleSidebar {
+        position: static;
+        order: -1;
+    }
+}
+
+@media (max-width: 768px) {
+    .studentModule__progress {
+        display: none;
+    }
+}
+
+/* LESSON PAGE (vue étudiant : lire une leçon) */
+
+.lessonPage {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    max-width: 820px;
+    margin: 0 auto;
+}
+
+.lessonPage__loading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-text-muted);
+}
+
+.lessonPage__breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+}
+
+.lessonPage__breadcrumb a {
+    font-weight: 500;
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+.lessonPage__breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+.lessonPage__header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.lessonPage__position {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+}
+
+.lessonPage__header h1 {
+    margin: 0;
+    font-size: 2rem;
+    line-height: 1.2;
+}
+
+.lessonPage__header .lessonStatus {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Contenu HTML du cours : titres, paragraphes, listes, code, tableaux, citations, liens */
+
+.lessonContent {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: var(--color-text);
+    overflow-wrap: anywhere;
+}
+
+.lessonContent > :first-child {
+    margin-top: 0;
+}
+
+.lessonContent h2 {
+    margin: 2rem 0 0.75rem;
+    font-size: 1.5rem;
+    color: var(--color-primary);
+}
+
+.lessonContent h3 {
+    margin: 1.5rem 0 0.5rem;
+    font-size: 1.2rem;
+}
+
+.lessonContent p {
+    margin: 0 0 1rem;
+}
+
+.lessonContent ul,
+.lessonContent ol {
+    margin: 0 0 1rem;
+    padding-left: 1.5rem;
+}
+
+.lessonContent li {
+    margin-bottom: 0.35rem;
+}
+
+.lessonContent strong {
+    font-weight: 700;
+}
+
+.lessonContent a {
+    color: var(--color-primary);
+    font-weight: 500;
+}
+
+.lessonContent code {
+    padding: 2px 6px;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 0.9em;
+    background-color: var(--color-surface-muted);
+    border-radius: 4px;
+}
+
+.lessonContent pre {
+    margin: 0 0 1.25rem;
+    padding: 16px 20px;
+    overflow-x: auto;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #e8f1ec;
+    background-color: #1f2421;
+    border-radius: var(--radius-card);
+    overflow-wrap: normal;
+}
+
+.lessonContent blockquote {
+    margin: 1.5rem 0;
+    padding: 14px 20px;
+    font-weight: 500;
+    color: var(--color-primary);
+    background-color: var(--color-primary-soft, #eef7ea);
+    border-left: 4px solid var(--color-primary);
+    border-radius: var(--radius);
+}
+
+.lessonContent table {
+    width: 100%;
+    margin: 0 0 1.25rem;
+    font-size: 0.95rem;
+    border-collapse: collapse;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+}
+
+.lessonContent th,
+.lessonContent td {
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.lessonContent th {
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    background-color: var(--color-surface-muted);
+}
+
+/* Fin de leçon : « Marquer comme terminée », puis leçon précédente / suivante */
+
+.lessonPage__complete {
+    display: flex;
+    justify-content: center;
+    padding: 24px;
+    background-color: var(--color-surface-muted);
+    border-radius: var(--radius-card);
+}
+
+.lessonPage__complete p {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
+/* Le QCM de la leçon, sous « Marquer comme terminée » */
+.lessonExam {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 24px;
+    color: var(--color-primary);
+    background-color: var(--color-primary-light);
+    border-radius: var(--radius-card);
+}
+
+/* Verrouillé : en gris tant que la leçon n'est pas terminée */
+.lessonExam--locked {
+    color: var(--color-text-muted);
+    background-color: var(--color-surface-muted);
+}
+
+.lessonExam__text {
+    flex: 1;
+}
+
+.lessonExam__text h2 {
+    margin: 0 0 4px;
+    font-size: 1.05rem;
+    color: var(--color-text);
+}
+
+.lessonExam__text p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+}
+
+.lessonPage__nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.lessonNav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    color: var(--color-primary);
+    text-decoration: none;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    transition: border-color 0.15s, background-color 0.15s;
+}
+
+.lessonNav:hover {
+    background-color: var(--color-primary-soft, #eef7ea);
+    border-color: var(--color-primary);
+}
+
+.lessonNav span {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.lessonNav small {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--color-text-muted);
+}
+
+/* Leçon suivante verrouillée : pas un lien, grisée */
+.lessonNav--locked {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.lessonNav--locked:hover {
+    background-color: transparent;
+    border-color: var(--color-border);
+}
+
+.lessonNav--next {
+    justify-content: flex-end;
+    text-align: right;
+}
+
+@media (max-width: 768px) {
+    .lessonPage__nav {
+        grid-template-columns: 1fr;
+    }
+
+    .lessonPage__header h1 {
+        font-size: 1.6rem;
+    }
+}
+
+/* ----- Page QCM de l'étudiant (/student/lessons/:lessonId/exam) ----- */
+
+.examPage__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+.examPage__hint {
+    margin: 8px 0 0;
+    color: var(--color-text-muted);
+}
+
+.examForm {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Une question : un cadre avec son énoncé et ses choix */
+.examQuestion {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 20px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+}
+
+.examQuestion legend {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 0 6px;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.examQuestion legend span {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--color-text-muted);
+}
+
+/* Un choix : toute la ligne est cliquable (c'est un <label>) */
+.examChoice {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    cursor: pointer;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+}
+
+.examChoice:hover {
+    border-color: var(--color-primary);
+}
+
+/* :has(input:checked) : le choix coché est mis en couleur */
+.examChoice:has(input:checked) {
+    border-color: var(--color-primary);
+    background-color: #eef7ea;
+}
+
+.examChoice__letter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+    font-weight: 700;
+    color: var(--color-primary);
+    background-color: var(--color-surface-muted);
+    border-radius: 50%;
+}
+
+.examForm__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+}
+
+/* Le résultat après correction */
+.examResult {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 32px 24px;
+    text-align: center;
+    border-radius: var(--radius-card);
+}
+
+.examResult h2,
+.examResult p {
+    margin: 0;
+}
+
+.examResult--failed {
+    color: var(--color-error);
+    background-color: var(--color-error-light);
+}
+
+.examResult__score {
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.examResult__score small {
+    font-size: 1.25rem;
+}
+
+.examResult p:not(.examResult__score) {
+    color: var(--color-text);
+}
+
+.examResult__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+/* ======================================================================
+   TABLEAUX DE BORD (page d'accueil « / »)
+   ====================================================================== */
+
+/* Tableau de bord (page d'accueil « / ») */
+/* Réutilise depuis la partie VUE ÉTUDIANT : .sideCard, .sideCard__percent, .sideCard__hint, .progressBar, .nextLesson */
+
+/* Les cartes en grille : deux colonnes, une seule sur petit écran */
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* Un élément qui prend toute la largeur de la grille (le message d'erreur) */
+.dashboard__wide {
+    grid-column: 1 / -1;
+}
+
+.dashboard .sideCard h2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 1rem;
+}
+
+/* Le lien en bas d'une carte : « Voir mes modules → » */
+.dashboard__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: auto;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+.dashboard__link:hover {
+    text-decoration: underline;
+}
+
+/* La carte « QCM ratés » quand il y en a : en rouge */
+.dashboard__failed {
+    border-color: var(--color-error);
+}
+
+.dashboard__failed h2 {
+    color: var(--color-error);
+}
+
+/* La liste des QCM ratés : le titre à gauche, « Réessayer » à droite */
+.dashboard__list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.dashboard__list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.dashboard__list li div {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.dashboard__retry {
+    flex-shrink: 0;
+    padding: 0.4rem 0.75rem;
+    font-size: 0.85rem;
+}
+
+/* Le bouton de l'admin : pas plus large que son texte */
+.dashboard__start {
+    align-self: flex-start;
+    text-decoration: none;
+}
+
+/* Les raccourcis : les boutons les uns sous les autres */
+.dashboard__shortcuts {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.dashboard__shortcuts .btn {
+    justify-content: flex-start;
+    text-decoration: none;
+}
+
+.dashboard__loading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-text-muted);
+}
+
+@media (max-width: 900px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ======================================================================
+   PAGE DES MODULES (prof)
+   ====================================================================== */
+
+/* DA « Minimal suisse » (Figma CoreLab, écrans 33 et 34). */
+.cl-page {
+  --cl-fond: #FFFFFF;
+  --cl-discret: #F4F4F3;
+  --cl-filet: #E9E9E7;
+  --cl-filet-fort: #D2D2CF;
+  --cl-encre: #0D0E0D;
+  --cl-secondaire: #5A5C59;
+  --cl-vert: #1C5C40;
+  --cl-vert-fonce: #144631;
+  --cl-vert-doux: #EBF3EE;
+  --cl-erreur: #B42A1F;
+  --cl-info: #1E5DAA;
+  --cl-info-doux: #EAF1FA;
+
+  width: 100%;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  font-family: 'Geist', system-ui, sans-serif;
+  color: var(--cl-encre);
+}
+
+/* En-tête de page : surtitre, titre, sous-titre */
+.cl-header {
+  margin-bottom: 2rem;
+}
+
+.cl-eyebrow {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--cl-secondaire);
+  margin: 0 0 0.5rem;
+}
+
+.cl-title {
+  font-size: 32px;
+  font-weight: 600;
+  margin: 0 0 0.375rem;
+}
+
+.cl-subtitle {
+  color: var(--cl-secondaire);
+  margin: 0;
+}
+
+.cl-breadcrumb {
+  font-size: 14px;
+  color: var(--cl-secondaire);
+  margin-bottom: 1.5rem;
+}
+
+.cl-breadcrumb a {
+  color: var(--cl-secondaire);
+  text-decoration: none;
+}
+
+.cl-breadcrumb a:hover {
+  color: var(--cl-encre);
+}
+
+/* Liste de lignes encadrées */
+.cl-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.cl-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--cl-fond);
+  border: 1px solid var(--cl-filet);
+  border-radius: 8px;
+}
+
+.cl-row:hover {
+  border-color: var(--cl-filet-fort);
+}
+
+.cl-row__icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  color: var(--cl-secondaire);
+  background: var(--cl-discret);
+  border-radius: 6px;
+}
+
+.cl-row__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.cl-row__title {
+  font-size: 16px;
+  font-weight: 500;
+  margin: 0;
+}
+
+.cl-row__meta {
+  font-size: 14px;
+  color: var(--cl-secondaire);
+  margin: 0.125rem 0 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cl-row__actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* Bouton pointillé « + Ajouter », comme « Ajouter une étape » */
+.cl-add {
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  font-size: 14px;
+  color: var(--cl-secondaire);
+  background: transparent;
+  border: 1px dashed var(--cl-filet-fort);
+  border-radius: 8px;
+  padding: 0.875rem 1.25rem;
+  cursor: pointer;
+}
+
+.cl-add:hover {
+  color: var(--cl-encre);
+  background: var(--cl-discret);
+}
+
+/* Boutons */
+.cl-button {
+  display: inline-block;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--cl-encre);
+  background: var(--cl-fond);
+  border: 1px solid var(--cl-filet-fort);
+  border-radius: 6px;
+  padding: 0.5rem 0.875rem;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.cl-button:hover {
+  background: var(--cl-discret);
+}
+
+.cl-button--primary {
+  color: #FFFFFF;
+  background: var(--cl-vert-fonce);
+  border-color: var(--cl-vert-fonce);
+}
+
+.cl-button--primary:hover {
+  background: var(--cl-vert);
+}
+
+.cl-button--danger {
+  color: var(--cl-erreur);
+}
+
+.cl-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Panneau de formulaire (ligne en cours de modification : fond vert doux, comme l'étape sélectionnée) */
+.cl-panel {
+  background: var(--cl-vert-doux);
+  border: 1px solid var(--cl-vert);
+  border-radius: 8px;
+  padding: 1.25rem;
+}
+
+.module-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  margin-bottom: 1rem;
+}
+
+.module-form__field label {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.module-form input,
+.module-form textarea {
+  font: inherit;
+  color: var(--cl-encre);
+  background: var(--cl-fond);
+  border: 1px solid var(--cl-filet-fort);
+  border-radius: 6px;
+  padding: 0.625rem 0.75rem;
+}
+
+.module-form input:focus,
+.module-form textarea:focus {
+  outline: 2px solid var(--cl-vert);
+  outline-offset: 1px;
+}
+
+.module-form [aria-invalid='true'] {
+  border-color: var(--cl-erreur);
+}
+
+.module-form__actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.module-form__error,
+.cl-error {
+  color: var(--cl-erreur);
+  font-size: 14px;
+  margin: 0 0 1rem;
+}
+
+/* Sur téléphone, les boutons passent sous le titre */
+@media (max-width: 640px) {
+  .cl-row {
+    flex-wrap: wrap;
+  }
+
+  .cl-row__actions {
+    width: 100%;
+  }
+}
+
+/* ======================================================================
+   RÉSULTATS D'UNE CLASSE (prof) et couleurs de la moyenne
+   ====================================================================== */
+
+/* Résultats des étudiants d'une classe dans un module (page de la classe, côté prof) */
+/* Réutilise depuis la partie STYLES COMMUNS (à la fin du fichier) : .table, .message */
+
+.classResults {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 2rem;
+}
+
+/* Le titre à gauche, le choix du module à droite */
+.classResults__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.classResults__head h2 {
+    margin: 0;
+    font-size: 1.15rem;
+}
+
+.classResults__head select {
+    padding: 8px 10px;
+    font: inherit;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+}
+
+.classResults__hint,
+.classResults__empty {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+}
+
+/* La moyenne aux QCM, en couleur selon le niveau (voir averageColor dans classResults.tsx) */
+.classResults__average {
+    display: inline-block;
+    padding: 2px 10px;
+    font-weight: 600;
+    border-radius: 999px;
+}
+
+/* Sous 20 % : rouge */
+.classResults__average--red {
+    color: var(--color-error);
+    background-color: var(--color-error-light);
+}
+
+/* De 20 à 50 % : orange */
+.classResults__average--orange {
+    color: #8a5a00;
+    background-color: #fff4dc;
+}
+
+/* Au-dessus de 50 % : vert */
+.classResults__average--green {
+    color: var(--color-primary);
+    background-color: #eef7ea;
+}
+
+/* Aucun QCM passé : en gris */
+.classResults__none {
+    color: var(--color-text-muted);
+}
+
+/* ======================================================================
+   QCM RATÉ (étudiant)
+   ====================================================================== */
+
+/* QCM raté, côté étudiant (studentModules.tsx et studentLesson.tsx) */
+
+/* Le statut rouge « QCM raté » à droite de la leçon, dans « Mes modules » */
+.lessonStatus--failed {
+    color: var(--color-error);
+    background-color: var(--color-error-light);
+    border-color: var(--color-error-light);
+}
+
+/* Page d'une leçon : la phrase « Vous avez raté ce QCM… » dans le bloc du QCM */
+.lessonExam__failed {
+    margin: 4px 0 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-error);
+}
+
+/* ======================================================================
+   ÉCRAN DE RÉUSSITE D'UN QCM (étudiant)
+   ====================================================================== */
+
+/* Écran de réussite d'un QCM (vue étudiant, examSuccess.tsx) */
+/* Réutilise depuis la partie STYLES COMMUNS (à la fin du fichier) : .btn, et les couleurs de :root */
+
+.examSuccess {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 40px 24px 32px;
+    overflow: hidden;
+    text-align: center;
+    background: linear-gradient(180deg, #eef7ea 0%, var(--color-background) 70%);
+    border: 1px solid var(--color-primary-light);
+    border-radius: var(--radius-card);
+    animation: examSuccess-appear 0.5s ease;
+}
+
+.examSuccess h2,
+.examSuccess p {
+    margin: 0;
+}
+
+.examSuccess h2 {
+    font-size: 1.6rem;
+    color: var(--color-primary);
+}
+
+/* La scène : le trophée au centre, la mascotte vole autour */
+.examSuccess__stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 280px;
+    height: 150px;
+}
+
+/* Le trophée : il rebondit en arrivant, puis brille doucement */
+.examSuccess__trophy {
+    color: #f2b134;
+    filter: drop-shadow(0 4px 10px rgba(242, 177, 52, 0.45));
+    animation: examSuccess-bounce 0.8s ease, examSuccess-shine 2s ease-in-out 0.8s infinite;
+}
+
+/* La mascotte : la boîte fait le tour du trophée en boucle (haut, droite, bas, gauche),
+   et se retourne quand elle repart vers la gauche */
+.examSuccess__flight {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 90px;
+    margin: -35px 0 0 -45px;
+    animation: examSuccess-fly 6s ease-in-out infinite;
+}
+
+/* L'image de la mascotte bat des ailes : elle s'écrase et s'étire en hauteur très vite */
+.examSuccess__mascot {
+    display: block;
+    width: 100%;
+    animation: examSuccess-flap 0.35s ease-in-out infinite alternate;
+}
+
+/* La note en très grand */
+.examSuccess__score {
+    font-size: 4rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--color-primary);
+}
+
+.examSuccess__score small {
+    font-size: 1.5rem;
+}
+
+/* Le message d'encouragement tiré au hasard */
+.examSuccess__encouragement {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+/* Le message du serveur */
+.examSuccess__message {
+    max-width: 480px;
+    font-size: 0.95rem;
+}
+
+.examSuccess__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+/* Les confettis : de petits rectangles qui tombent du haut de la carte en tournant */
+.examSuccess__confetti {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.examSuccess__confetti span {
+    position: absolute;
+    top: -12px;
+    width: 8px;
+    height: 14px;
+    border-radius: 2px;
+    opacity: 0;
+    animation-name: examSuccess-fall;
+    animation-timing-function: linear;
+    animation-iteration-count: 2;
+}
+
+@keyframes examSuccess-fall {
+    0% { opacity: 1; transform: translateY(0) rotate(0deg); }
+    100% { opacity: 0; transform: translateY(420px) rotate(540deg); }
+}
+
+@keyframes examSuccess-fly {
+    0%   { transform: translate(0, -55px) rotate(0deg); }
+    25%  { transform: translate(110px, 0) rotate(12deg); }
+    50%  { transform: translate(0, 40px) rotate(0deg); }
+    75%  { transform: translate(-110px, 0) rotate(-12deg) scaleX(-1); }
+    100% { transform: translate(0, -55px) rotate(0deg); }
+}
+
+@keyframes examSuccess-flap {
+    from { transform: scaleY(1); }
+    to   { transform: scaleY(0.75); }
+}
+
+@keyframes examSuccess-shine {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.08); }
+}
+
+@keyframes examSuccess-bounce {
+    0% { transform: scale(0.3); }
+    60% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+@keyframes examSuccess-appear {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Si l'étudiant a demandé moins d'animations dans son système : rien ne bouge, pas de confettis */
+@media (prefers-reduced-motion: reduce) {
+    .examSuccess,
+    .examSuccess__trophy,
+    .examSuccess__flight,
+    .examSuccess__mascot {
+        animation: none;
+    }
+
+    .examSuccess__flight {
+        transform: translate(100px, -40px);
+    }
+
+    .examSuccess__confetti {
+        display: none;
+    }
+}
+
+/* ======================================================================
+   IMPORT DE QCM (panneau de la page des leçons)
+   ====================================================================== */
+
+/* EXAM IMPORT (import de QCM, dans un panneau latéral de la page des leçons) */
+
+/* Tout est limité à .exam-import pour ne pas toucher au reste de l'app.
+   Les couleurs viennent de :root dans la partie STYLES COMMUNS ; seules les couleurs
+   d'avertissement et le vert très clair, absents des variables de :root, sont ajoutés ici. */
+
+.exam-import {
+    --color-primary-soft: #eef7ea;
+    --color-warning: #8a5a00;
+    --color-warning-light: #fff4dc;
+
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    min-width: 0;
+    color: var(--color-text);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.exam-import .muted {
+    margin: 0;
+    font-size: 13px;
+    color: var(--color-text-muted);
+}
+
+/* Formulaire */
+
+.exam-import .form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Le .form global (partie STYLES COMMUNS) ajoute une marge sous chaque label et champ :
+   ici l'espacement est déjà géré par gap, on la retire. */
+.exam-import .form label,
+.exam-import .form input {
+    margin-bottom: 0;
+}
+
+.exam-import .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.exam-import .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.exam-import .grow {
+    flex: 1 1 260px;
+}
+
+.exam-import label {
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.exam-import input[type='text'],
+.exam-import input[type='number'] {
+    padding: 0.7rem 0.8rem;
+    font: inherit;
+    color: var(--color-text);
+    background-color: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.exam-import input[type='text']:hover,
+.exam-import input[type='number']:hover {
+    border-color: var(--color-text-muted);
+}
+
+.exam-import input[type='text']:focus-visible,
+.exam-import input[type='number']:focus-visible {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--color-primary-light);
+}
+
+.exam-import input[type='file'] {
+    padding: 0;
+    font: inherit;
+    font-size: 13px;
+    color: var(--color-text-muted);
+    border: none;
+}
+
+.exam-import input[type='file']::file-selector-button {
+    margin-right: 10px;
+    padding: 8px 12px;
+    font: inherit;
+    font-weight: 600;
+    color: var(--color-primary);
+    background-color: var(--color-primary-soft);
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+}
+
+/* Champs bloqués pendant l'import */
+.exam-import input:disabled {
+    color: var(--color-text-muted);
+    background-color: var(--color-surface-muted);
+    cursor: not-allowed;
+}
+
+.exam-import input[type='file']:disabled::file-selector-button {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.exam-import .hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+.exam-import .hint:hover {
+    text-decoration: underline;
+}
+
+/* Boutons : vert plein pour l'action principale, contour pour le reste */
+
+.exam-import .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.exam-import button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0.75rem 1rem;
+    font: inherit;
+    font-weight: 500;
+    color: var(--color-text);
+    background-color: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.exam-import button:hover:not(:disabled) {
+    background-color: var(--color-surface-muted);
+}
+
+.exam-import button.primary {
+    color: var(--color-text-on-primary);
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.exam-import button.primary:hover:not(:disabled) {
+    background-color: var(--color-primary-hover);
+}
+
+.exam-import button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.exam-import :focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: 2px;
+}
+
+/* Message du serveur : succès ou erreur */
+
+.exam-import .result {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.exam-import .banner {
+    margin: 0;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: var(--color-text);
+    background-color: var(--color-surface-muted);
+    border-left: 4px solid var(--color-border);
+    border-radius: var(--radius);
+}
+
+.exam-import .banner.ok {
+    font-weight: 500;
+    color: var(--color-primary);
+    background-color: var(--color-primary-soft);
+    border-left-color: var(--color-primary);
+}
+
+.exam-import .banner.error {
+    font-weight: 500;
+    color: var(--color-error);
+    background-color: var(--color-error-light);
+    border-left-color: var(--color-error);
+}
+
+/* Lignes non importées : invalides en rouge, en double en orange */
+
+.exam-import .errors {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.exam-import .errors li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    padding: 10px 12px;
+    font-size: 13px;
+    border: 1px solid var(--color-border);
+    border-left: 3px solid var(--color-error);
+    border-radius: var(--radius);
+}
+
+.exam-import .where {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-error);
+}
+
+.exam-import .errors li.warning {
+    border-left-color: var(--color-warning);
+}
+
+.exam-import .errors li.warning .where {
+    color: var(--color-warning);
+}
+
+/* Aperçu des questions du fichier */
+
+.exam-import .questions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.exam-import .question {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+}
+
+.exam-import .question-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 10px;
+}
+
+.exam-import .q-num {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--color-text-muted);
+}
+
+.exam-import .q-text {
+    flex: 1 1 200px;
+    font-weight: 600;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.exam-import .badge {
+    padding: 3px 10px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+    background-color: var(--color-primary-soft);
+    border-radius: 999px;
+}
+
+/* Choix d'une question : la bonne réponse est en vert */
+
+.exam-import .choices {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.exam-import .choice {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    background-color: var(--color-surface-muted);
+    border-radius: var(--radius);
+}
+
+.exam-import .choice.correct {
+    background-color: var(--color-primary-soft);
+}
+
+.exam-import .letter {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    font-size: 12px;
+    font-weight: 600;
+    background-color: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+}
+
+.exam-import .choice.correct .letter {
+    color: var(--color-text-on-primary);
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.exam-import .choice-text {
+    overflow-wrap: anywhere;
+}
+
+.exam-import .tag {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+}
+
+/* Icône qui tourne pendant l'import */
+
+.exam-import .spin {
+    animation: exam-import-spin 1s linear infinite;
+}
+
+@keyframes exam-import-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ======================================================================
+   PAGE DES LEÇONS D'UN MODULE (prof)
+   ====================================================================== */
+
+/* LESSONS PAGE (vue prof : les leçons d'un module) */
+
+/* Réutilise depuis la partie STYLES COMMUNS (à la fin du fichier) : .rightContent, .form, .gridState, .listInfo, .btn…
+   et depuis la partie VUE ÉTUDIANT : .lessonContent (rendu du cours), .lessonList__num, .lessonStatus */
+
+/* Lien de retour au-dessus du titre */
+.backLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+/* Le même lien de retour sous forme de bouton (page du seuil : « Retour ») : sans le fond ni la bordure d'un bouton */
+button.backLink {
+    padding: 0;
+    font-family: inherit;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.backLink:hover {
+    text-decoration: underline;
+}
+
+/* Liste des leçons */
+.teacherLessons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.teacherLesson {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+    background-color: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    animation: display 0.4s ease;
+    transition: border-color 0.2s;
+}
+
+.teacherLesson:hover {
+    border-color: var(--color-primary);
+}
+
+.teacherLesson__info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    min-width: 0;
+}
+
+.leftContent .principalContent .teacherLesson__info h2 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+.teacherLesson__info p {
+    max-width: 100%;
+    margin: 0;
+    overflow: hidden;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.teacherLesson__info .lessonStatus {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Boutons : aperçu, modifier, QCM, dates de début, supprimer */
+.teacherLesson__actions {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 6px;
+}
+
+.teacherLesson__exam {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.85rem;
+    text-decoration: none;
+}
+
+.teacherLesson__delete:hover {
+    color: var(--color-error);
+    background-color: var(--color-error-light);
+}
+
+/* Panneau « Aperçu » plus large : le contenu d'une leçon a besoin de place */
+.rightBloc .rightContent.lessonPanel {
+    width: 640px;
+}
+
+.lessonPanel .lessonContent {
+    font-size: 0.95rem;
+}
+
+/* Aperçu du QCM : le lien « Modifier le seuil de réussite », sous le titre */
+.examPreview__threshold {
+    align-self: flex-start;
+    margin-bottom: 1rem;
+    text-decoration: none;
+}
+
+/* Aperçu du QCM : une carte par question, la bonne réponse en vert */
+.examPreview {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.examPreview__question {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+}
+
+.examPreview__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 10px;
+}
+
+.examPreview__num {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+}
+
+.examPreview__text {
+    flex: 1 1 200px;
+    font-weight: 600;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.examPreview__choices {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.examPreview__choice {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    background-color: var(--color-surface-muted);
+    border-radius: var(--radius);
+    overflow-wrap: anywhere;
+}
+
+.examPreview__choice--correct {
+    background-color: #eef7ea;
+}
+
+.examPreview__letter {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background-color: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+}
+
+.examPreview__choice--correct .examPreview__letter {
+    color: var(--color-text-on-primary);
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.examPreview__tag {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--color-primary);
+}
+
+/* La zone de texte du contenu HTML : police à chasse fixe, comme un éditeur de code */
+.lessonPanel__code {
+    width: 100%;
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    resize: vertical;
+}
+
+/* Les boutons sur une ligne, l'aperçu en dessous (il prend toute la largeur) */
+.lessonPanel__preview {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 1.25rem;
+}
+
+.lessonPanel__content {
+    width: 100%;
+    max-height: 420px;
+    padding: 16px 20px;
+    overflow-y: auto;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+}
+
+@media (max-width: 900px) {
+    .teacherLesson {
+        flex-wrap: wrap;
+    }
+
+    .teacherLesson__actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}
+
+/* ======================================================================
+   DATES DE DÉBUT DES LEÇONS (prof)
+   ====================================================================== */
+
+/* Dates de début des leçons (côté prof) : sur la page des leçons du module */
+
+/* La ligne passe à la ligne si elle manque de place (dans le panneau latéral par exemple) */
+.lessonDate {
+    flex-wrap: wrap;
+}
+
+/* Page des leçons du module : à droite de chaque leçon, sa date de début dans chaque classe */
+.teacherLesson__dates {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    align-items: flex-end;
+    gap: 4px;
+    max-width: 280px;
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+}
+
+.teacherLesson__datesTitle {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 600;
+}
+
+.teacherLesson__datesEmpty {
+    text-align: right;
+}
+
+/* Écran étroit : la date passe sous la leçon, alignée à gauche
+   (la partie PAGE DES LEÇONS fait déjà passer la ligne de la leçon à la ligne) */
+@media (max-width: 900px) {
+    .teacherLesson__dates {
+        align-items: flex-start;
+        max-width: none;
+    }
+}
+
+/* Panneau « Dates de début » : le module n'est attribué à aucune classe */
+.lessonDates__empty {
+    margin: 0;
+    color: var(--color-text-muted);
+}
+
+/* Panneau « Dates de début » : à droite de chaque classe, le champ date et les boutons */
+.lessonDate__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.lessonDate__actions input[type="date"] {
+    padding: 8px 10px;
+    font: inherit;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+}
+
+.lessonDate .lessonStatus {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Texte lu par les lecteurs d'écran, mais invisible à l'écran */
+.srOnly {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* ======================================================================
+   STYLES COMMUNS : variables de la charte, mise en page, menu, formulaires, boutons, panneaux, tableaux, popups
+   ====================================================================== */
+
+
+:root {
+    --color-background: #ffffff;
+    --color-surface-muted: #f4f4f1;
+    --color-primary: #1C5C40;
+    --color-primary-hover: #144631;
+    --color-primary-light: #b8e3a8;
+    --color-text: #1f2421;
+    --color-text-muted: #5b625e;
+    --color-text-on-primary: #ffffff;
+    --color-border: #d9ddd9;
+    --color-error: #B42A1F;
+    --color-error-light: #fbeceb;
+    --popup-background:  rgba(0, 0, 0, 0.5);
+    --radius: 6px;
+    --radius-card: 10px;
+    --focus-ring: 2px solid var(--color-primary);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+p.message {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: var(--color-surface-muted);
+    color: var(--color-text);
+    border-left: 4px solid var(--color-border);
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin: 12px 0;
+}
+
+p.message--success {
+    border-left-color: var(--color-primary);
+    background-color: #eef7ea;
+}
+
+p.message--error {
+    border-left-color: var(--color-error);
+    background-color: var(--color-error-light);
+    color: var(--color-error);
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    max-width: 440px;
+    padding: 2rem;
+    background-color: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+}
+
+.card h2 {
+    text-align: center;
+    margin: 0 0 1.5rem;
+    font-size: 1.5rem;
+    font-weight: 500;
+}
+
+.card a {
+    text-decoration: none;
+    color: var(--color-text-muted);
+    text-align: right;
+}
+
+.gridContent {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.grid {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 220px;
+    padding: 20px;
+    background-color: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    animation: display 0.5s ease;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.grid:hover,
+.grid:focus-within {
+    transform: translateY(-4px);
+    border-color: var(--color-primary);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.grid h1 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.grid p {
+    margin: 8px 0 0;
+    color: var(--color-text-muted);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.grid p.grid__empty-description {
+    font-style: italic;
+}
+
+.classCard {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 210px;
+    padding: 20px;
+    background-color: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    color: var(--color-text);
+    text-decoration: none;
+    animation: display 0.4s ease;
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+
+.classCard:hover,
+.classCard:focus-visible {
+    border-color: var(--color-primary);
+    box-shadow: 0 8px 24px rgba(28, 92, 64, 0.12);
+    transform: translateY(-2px);
+    outline: none;
+}
+
+/* Modules de la classe en bas de la carte (vue étudiant) */
+.classCard__modules {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.classCard__modules li {
+    max-width: 100%;
+    padding: 2px 10px;
+    overflow: hidden;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--color-primary);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    background-color: var(--color-primary-light);
+    border-radius: 999px;
+}
+
+.classCard__modules .classCard__more {
+    color: var(--color-text-muted);
+    background-color: var(--color-surface-muted);
+}
+
+/* Carte non cliquable (vue étudiant) : pas d'effet au survol */
+.classCard--static:hover {
+    border-color: var(--color-border);
+    box-shadow: none;
+    transform: none;
+}
+
+.classCard--static:hover .classCard__title {
+    color: var(--color-text);
+}
+
+.classCard__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 4px;
+}
+
+.classCard__avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-card);
+    background-color: var(--color-primary-light);
+    color: var(--color-primary);
+}
+
+.classCard__arrow {
+    color: var(--color-text-muted);
+    transition: color 0.2s, transform 0.2s;
+}
+
+.classCard:hover .classCard__arrow,
+.classCard:focus-visible .classCard__arrow {
+    color: var(--color-primary);
+    transform: translate(2px, -2px);
+}
+
+.classCard__title {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    transition: color 0.2s;
+}
+
+.classCard:hover .classCard__title {
+    color: var(--color-primary);
+}
+
+/* Nom du prof de la classe (vue étudiant) */
+.classCard__teacher {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: -4px 0 0;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+}
+
+.classCard__teacher strong {
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
+.classCard__desc {
+    flex: 1;
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--color-text-muted);
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.classCard__desc--empty {
+    font-style: italic;
+}
+
+.classCard__footer {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-top: 12px;
+    border-top: 1px solid var(--color-border);
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+}
+
+.classCard--skeleton {
+    animation: none;
+    pointer-events: none;
+}
+
+.classCard--skeleton .skeleton-line {
+    height: 14px;
+    border-radius: var(--radius);
+    background: linear-gradient(90deg, var(--color-surface-muted) 25%, var(--color-border) 50%, var(--color-surface-muted) 75%);
+    background-size: 200% 100%;
+    animation: skeleton 1.2s ease-in-out infinite;
+}
+
+.classCard--skeleton .skeleton-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-card);
+    margin-bottom: 8px;
+}
+
+.classCard--skeleton .skeleton-title {
+    height: 20px;
+    width: 60%;
+    margin-bottom: 6px;
+}
+
+.classCard--skeleton .skeleton-short {
+    width: 75%;
+}
+
+.gridState {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 48px 24px;
+    text-align: center;
+    color: var(--color-text-muted);
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-card);
+    background-color: var(--color-surface-muted);
+}
+
+.gridState h2 {
+    margin: 0;
+    color: var(--color-text);
+}
+
+.gridState p {
+    margin: 0;
+}
+
+.gridState--error {
+    border-color: var(--color-error);
+    background-color: var(--color-error-light);
+}
+
+.gridState--error h2 {
+    color: var(--color-error);
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+}
+
+.form label {
+    margin-bottom: 0.4rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.form input, .form textarea, .form select {
+    width: 100%;
+    margin-bottom: 1.25rem;
+    padding: 0.7rem 0.8rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background-color: var(--color-background);
+    color: var(--color-text);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form textarea {
+    min-width: 100%;
+    min-height: 70px;
+    max-height: 150px;
+    border-radius: var(--radius);
+}
+
+.form input:hover {
+    border-color: var(--color-text-muted);
+}
+
+.form input:focus-visible, .form textarea:focus-visible {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--color-primary-light);
+}
+
+.form textarea:hover, .form select:hover {
+    border-color: var(--color-text-muted);
+}
+
+.form select:focus-visible {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--color-primary-light);
+}
+
+.form .is-invalid,
+.form .is-invalid:hover {
+    border-color: var(--color-error);
+    box-shadow: 0 0 0 3px var(--color-error-light);
+}
+
+.form .required {
+    color: var(--color-error);
+    margin-left: 2px;
+}
+
+.form .optional {
+    color: var(--color-text-muted);
+    font-weight: 400;
+    margin-left: 4px;
+}
+
+.form .fieldFooter {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin: -0.9rem 0 1.25rem;
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+}
+
+.form .fieldFooter .charCount {
+    margin-left: auto;
+    white-space: nowrap;
+}
+
+.form .charCount--limit {
+    color: var(--color-error);
+    font-weight: 600;
+}
+
+.formSubtitle {
+    margin: -12px 0 24px;
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.formActions {
+    display: flex;
+    gap: 10px;
+    margin-top: 0.5rem;
+}
+
+.formActions .btn {
+    flex: 1;
+    margin-top: 0;
+}
+
+.btn-secondary {
+    background-color: var(--color-surface-muted);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-border);
+}
+
+.btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-icon {
+    padding: 6px;
+    background-color: transparent;
+    color: var(--color-text-muted);
+}
+
+.btn-icon:hover {
+    background-color: var(--color-border);
+    color: var(--color-text);
+}
+
+.formEmpty {
+    padding: 16px;
+    margin-bottom: 1.25rem;
+    border-radius: var(--radius);
+    background-color: var(--color-surface-muted);
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+}
+
+.table {
+    overflow: auto;
+    width: 100%;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    margin-top: 1.5rem;
+}
+
+.table table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table th {
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 500;
+    text-align: left;
+    padding: 12px;
+}
+
+.table tr {
+    border-bottom: 1px solid var(--color-border);
+}
+
+.table tbody tr {
+    transition: background-color 0.15s;
+}
+
+.table tbody tr:hover {
+    background-color: var(--color-surface-muted);
+}
+
+.table td {
+    text-align: left;
+    padding: 16px 12px;
+    font-size: 0.85rem;
+    height: 20px; 
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    border: none;
+    border-radius: var(--radius);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-text-on-primary);
+}
+
+.btn-primary:disabled, .btn-primary:disabled:hover {
+    background-color: var(--color-surface-muted);
+    cursor: not-allowed;
+}
+
+.btn-primary:hover {
+    background-color: var(--color-primary-hover);
+}
+
+.btn-ghost {
+    background-color: transparent;
+    color: var(--color-text-on-primary);
+}
+
+.btn-ghost:hover {
+    background-color: var(--color-primary-hover);
+}
+
+.btn-cancel {
+    padding: 6px 10px; 
+}
+
+.btn-cancel:hover {
+    color: var(--color-text-on-primary);
+    background-color: var(--color-error);
+}
+
+.form .btn {
+    margin-top: 0.5rem;
+}
+
+.page {
+    display: flex;
+    min-height: 100vh;
+}
+
+.leftBloc {
+    width: 300px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    padding: 20px 12px;
+    background-color: var(--color-primary);
+    border-right: 1px solid var(--color-border);
+}
+
+.leftBloc .Title {
+    display: flex;
+    align-items: center;
+}
+
+.Title img {
+    width: 70px;
+}
+
+.leftBloc h1 {
+    font-size: 25px;
+    color: var(--color-text-on-primary);
+}
+
+.menu {
+    flex: 1;
+}
+
+.menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.menu a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: var(--radius);
+    color: var(--color-text-on-primary);
+    font-size: 14px;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.menu a:hover,
+.menu a.active {
+    background-color: var(--color-primary-hover);
+    font-weight: 600;
+    font-size: 1.01em;
+}
+
+.menu a.active {
+    transform: translateX(5px);
+}
+
+.leftBloc .button {
+    padding-top: 12px;
+    border-top: 1px solid var(--color-border);
+}
+
+.leftBloc .button .btn {
+    width: 100%;
+    justify-content: flex-start;
+    padding: 8px 10px;
+    font-size: 14px;
+}
+
+.rightBloc {
+    flex: 1;
+    display: flex;
+    min-width: 0;
+}
+
+.rightBloc .leftContent {
+    width: 100%;
+}
+
+.leftContent .Title, .importTitle {
+    padding: 20px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: var(--color-border) 1px solid;
+}
+
+.leftContent .Title div {
+    display: flex;
+    gap : 10px
+}
+
+.leftContent .principalContent {
+    padding: 20px 50px;
+}
+
+.leftContent .principalContent .button {
+    display: flex;
+    align-items: center;
+    gap : 50px
+}
+
+.leftContent .principalContent h2 {
+    font-size: 20px;
+}
+
+/* Panneau latéral (créer une classe, ajouter un étudiant, modules…) : glisse depuis la droite */
+.rightBloc .rightContent {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    width: 420px;
+    max-width: 100vw;
+    padding: 0 28px 28px;
+    overflow-y: auto;
+    background-color: var(--color-background);
+    border-left: 1px solid var(--color-border);
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, visibility 0.35s;
+}
+
+/* Ouvert : il apparaît, avec une ombre et un voile sombre sur le reste de la page */
+.rightContent.display {
+    transform: translateX(0);
+    visibility: visible;
+    box-shadow: -16px 0 48px rgba(0, 0, 0, 0.14), 0 0 0 100vmax rgba(16, 24, 20, 0.35);
+}
+
+/* En-tête du panneau : bloc vert très clair avec le titre, le bouton fermer et la phrase d'explication.
+   Le titre reste collé en haut quand on fait défiler. */
+.rightBloc .rightContent > h1 {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    margin: 0 -28px;
+    padding: 30px 28px 22px;
+    font-size: 1.5rem;
+    line-height: 1.25;
+    color: var(--color-primary-hover);
+    background-color: #eef7ea;
+    border-bottom: 1px solid var(--color-border);
+}
+
+/* Quand une phrase d'explication suit le titre, elle fait partie du même bloc */
+.rightBloc .rightContent > h1:has(+ .formSubtitle) {
+    padding-bottom: 6px;
+    border-bottom: none;
+}
+
+.rightContent > h1 + .formSubtitle {
+    margin: 0 -28px 24px;
+    padding: 0 28px 22px;
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    background-color: #eef7ea;
+    border-bottom: 1px solid var(--color-border);
+}
+
+/* Bouton fermer : rond et blanc */
+.rightContent > h1 .btn {
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    color: var(--color-text-muted);
+    background-color: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.rightContent > h1 .btn:hover {
+    color: var(--color-text);
+    background-color: var(--color-background);
+    border-color: var(--color-text-muted);
+    transform: none;
+}
+
+/* Champs du formulaire dans le panneau : un peu plus d'espace et un fond gris clair */
+.rightContent .form {
+    margin-top: 24px;
+}
+
+.rightContent > h1 + .formSubtitle + .form {
+    margin-top: 0;
+}
+
+.rightContent .form label {
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.rightContent .form input,
+.rightContent .form textarea,
+.rightContent .form select {
+    padding: 0.8rem 0.9rem;
+    background-color: var(--color-surface-muted);
+    border-color: transparent;
+    border-radius: var(--radius-card);
+}
+
+.rightContent .form input:hover,
+.rightContent .form textarea:hover,
+.rightContent .form select:hover {
+    border-color: var(--color-border);
+}
+
+.rightContent .form input:focus-visible,
+.rightContent .form textarea:focus-visible,
+.rightContent .form select:focus-visible {
+    background-color: var(--color-background);
+    border-color: var(--color-primary);
+}
+
+/* Champ en erreur (renvoyée par le serveur) : la bordure rouge reste visible */
+.rightContent .form .is-invalid,
+.rightContent .form .is-invalid:hover {
+    border-color: var(--color-error);
+}
+
+.rightContent .form textarea {
+    min-height: 110px;
+}
+
+.rightBloc .rightContent > h1::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--color-primary), var(--color-primary-light));
+}
+
+
+/* Boutons du formulaire : collés en bas du panneau */
+.rightContent .formActions {
+    position: sticky;
+    bottom: 0;
+    margin: 8px -28px -28px;
+    padding: 16px 28px 24px;
+    background-color: var(--color-background);
+    border-top: 1px solid var(--color-border);
+}
+
+@media (max-width: 480px) {
+    .rightBloc .rightContent {
+        width: 100vw;
+        padding: 0 20px 20px;
+    }
+
+    .rightBloc .rightContent > h1 {
+        margin: 0 -20px;
+        padding: 24px 20px 18px;
+    }
+
+    .rightContent > h1 + .formSubtitle {
+        margin: 0 -20px 20px;
+        padding: 0 20px 18px;
+    }
+
+    .rightContent .formActions {
+        margin: 8px -20px -20px;
+        padding: 16px 20px 20px;
+    }
+}
+
+.rightBloc h1 {
+    margin: 0 0 24px;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.rightContent h1 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+/* LOGIN PAGE */
+
+#loginPage {
+    display: flex;
+    min-height: 100vh;
+}
+
+.loginLeftBloc {
+    flex: 0 0 32%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 3rem 2.5rem;
+    background-color: var(--color-primary);
+    color: var(--color-text-on-primary);
+    animation: slideFromLeft 0.6s ease-in-out;
+}
+
+.loginLeftBloc .Title {
+    display: flex;
+}
+
+.loginLeftBloc h2 {
+    font-size: 35px;
+}
+
+.loginLeftBloc h1 {
+    margin: 0 0 1rem;
+    font-size: 45px;
+    line-height: 1.15;
+    font-weight: 700;
+}
+
+.loginLeftBloc p {
+    margin: 0;
+    max-width: 32ch;
+    color: var(--color-surface-muted);
+    line-height: 1.5;
+}
+
+.loginRightBloc {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    animation: display 0.5s ease;
+}
+
+.loginRightBloc .card {
+    position: relative; 
+}
+
+.loginRightBloc h2 {
+    text-align: left;
+    font-weight: 700;
+}
+
+.mascot {
+    position: absolute;
+    z-index: 1000;
+    top: -40px;
+    right: -40px;
+    width: 200px;
+    animation: fly 3s ease-in-out infinite;
+}
+
+/*Student Management Page */
+
+/* Student list page */
+.leftContent .Title .pageHeading {
+    flex-direction: column;
+    gap: 4px;
+}
+
+.pageHeading h1 {
+    margin: 0;
+}
+
+.pageHeading p {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+}
+
+a.btn {
+    text-decoration: none;
+}
+
+.listToolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.listToolbar__title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.leftContent .principalContent .listToolbar__title h2 {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.countBadge {
+    padding: 2px 10px;
+    border-radius: 999px;
+    background-color: var(--color-primary-light);
+    color: var(--color-primary);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.principalContent .searchField {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 320px;
+    max-width: 100%;
+    padding: 0 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    color: var(--color-text-muted);
+    background-color: var(--color-background);
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.searchField:focus-within {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--color-primary-light);
+}
+
+.searchField input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--color-text);
+}
+
+.listInfo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+}
+
+.studentTable {
+    overflow-x: auto;
+    margin-top: 0;
+    border: 1px solid var(--color-border);
+    box-shadow: none;
+}
+
+.studentTable thead {
+    background-color: var(--color-surface-muted);
+}
+
+.studentTable tbody tr:last-child {
+    border-bottom: none;
+}
+
+.studentTable td {
+    padding: 12px;
+}
+
+.studentTable__name {
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.studentTable__email,
+.studentTable__date {
+    color: var(--color-text-muted);
+}
+
+.studentTable__date {
+    white-space: nowrap;
+}
+
+.studentTable__empty {
+    text-align: center !important;
+    padding: 32px 12px !important;
+    color: var(--color-text-muted);
+}
+
+.ImportStudentLink, .importContent a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    background-color: var(--color-primary);
+    color: var(--color-text-on-primary);
+    padding: 15px 10px;
+    border-radius: var(--radius);
+    font-weight: bold;
+}
+
+.ImportStudentLink:hover, .importContent a:hover {
+    background-color: var(--color-primary-hover);
+}
+
+/* class Management Page */
+
+.linkButton {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-decoration: none;
+    background-color: var(--color-primary);
+    color: var(--color-text-on-primary);
+    padding: 15px 10px;
+    border-radius: var(--radius);
+    font-weight: bold;
+}
+
+.linkButton:hover {
+    background-color: var(--color-primary-hover);
+}
+
+.manage-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.Title .classTitle {
+    flex-direction: column;
+}
+
+.classTitle h1 {
+    margin: 0 0 0.5rem; 
+}
+
+.classTitle p {
+    margin: 0;
+    color: var(--color-text-muted);
+}
+
+/* Student importation Page */
+
+.importContent {
+    width: 100%;    
+}
+
+.importTitle h1 {
+    margin: 0 0 4px;
+}
+
+.importSubtitle {
+    margin: 0;
+    color: var(--color-text-muted);
+}
+
+.importBody {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.importBody .dropZone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 48px 24px;
+    border: 2px dashed var(--color-border);
+    border-radius: var(--radius-card);
+    background-color: var(--color-surface-muted);
+    color: var(--color-text-muted);
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+.importBody .dropZone:hover,
+.importBody .dropZone--active {
+    border-color: var(--color-primary);
+    background-color: #eef7ea;
+    color: var(--color-primary);
+}
+
+.dropZone__title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.dropZone__hint {
+    font-size: 0.9rem;
+}
+
+.dropZone code {
+    background-color: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    padding: 1px 6px;
+}
+
+.fileCard {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    color: var(--color-primary);
+}
+
+.fileCard__info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    color: var(--color-text);
+}
+
+.fileCard__info strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.fileCard__info span {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+}
+
+.importSummary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.badge--created {
+    background-color: var(--color-primary-light);
+    color: var(--color-primary);
+}
+
+.badge--exists {
+    background-color: var(--color-surface-muted);
+    color: var(--color-text-muted);
+}
+
+.badge--invalid,
+.badge--error {
+    background-color: var(--color-error-light);
+    color: var(--color-error);
+}
+
+.rowMessage {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+}
+
+.spin {
+    animation: spin 1s linear infinite;
+}
+
+.principalContent {
+    padding: 2rem 3rem;
+    max-width: 1400px;
+}
+
+.principalContent label {
+    padding: 10px 50px 10px 0px;
+}
+
+p.count {
+    display: inline-block;
+    background-color: var(--color-primary-light);
+    color: var(--color-primary);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.principalContent input::file-selector-button {
+    background-color: var(--color-primary-light);
+    padding: 5px;
+    width: 150px;
+    border-radius: var(--radius);
+    border-color: var(--color-text-muted);
+    margin: 0 30px 0 0;
+}
+
+.principalContent input::file-selector-button:hover {
+    background-color: var(--color-primary-hover);
+    color: var(--color-text-on-primary);
+}
+
+.principalContent .tableImport {
+    margin-top: 50px;
+    width: 70%;
+}
+
+/* Panneau « Gestion des modules » d'une classe */
+.rightContent.modulesPanel {
+    overflow-y: auto;
+}
+
+.modulesPanel .form .btn {
+    margin-top: 0;
+}
+
+.modulesPanel__title {
+    margin: 28px 0 12px;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.moduleList {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.moduleList li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 8px 10px 12px;
+    color: var(--color-primary);
+    background-color: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+}
+
+.moduleList__title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--color-text);
+    font-weight: 500;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* POPUP STYLE */
+
+.popup {
+    position: fixed;
+    inset: 0;
+    background: var(--popup-background);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.popupCard {
+    width: 520px;
+    max-width: calc(100vw - 32px);
+    max-height: calc(100vh - 32px);
+    overflow-x: hidden;
+    overflow-y: auto;
+    background-color: var(--color-background);
+    border-radius: 14px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.25);
+    animation: display 0.3s ease;
+}
+
+/* En-tête : même style que le panneau latéral (bloc vert très clair, bande dégradée en haut) */
+.popupHeader {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 28px 24px 22px;
+    background-color: #eef7ea;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.popupHeader::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--color-primary), var(--color-primary-light));
+}
+
+/* Bouton fermer : rond et blanc, comme dans le panneau latéral */
+.popupHeader .btn {
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    color: var(--color-text-muted);
+    background-color: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.popupHeader .btn:hover {
+    color: var(--color-text);
+    background-color: var(--color-background);
+    border-color: var(--color-text-muted);
+    transform: none;
+}
+
+.popupIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 46px;
+    height: 46px;
+    border-radius: var(--radius-card);
+    background-color: var(--color-background);
+    color: var(--color-primary);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.popupHeading {
+    flex: 1;
+    min-width: 0;
+}
+
+.popupHeading h1 {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--color-primary-hover);
+}
+
+.popupHeading p {
+    margin: 4px 0 0;
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.popupBody {
+    padding: 24px 24px 0;
+}
+
+/* Champs : même style que dans le panneau latéral */
+.popupBody.form label {
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.popupBody.form input,
+.popupBody.form textarea,
+.popupBody.form select {
+    padding: 0.8rem 0.9rem;
+    background-color: var(--color-surface-muted);
+    border-color: transparent;
+    border-radius: var(--radius-card);
+}
+
+.popupBody.form input:hover,
+.popupBody.form textarea:hover,
+.popupBody.form select:hover {
+    border-color: var(--color-border);
+}
+
+.popupBody.form input:focus-visible,
+.popupBody.form textarea:focus-visible,
+.popupBody.form select:focus-visible {
+    background-color: var(--color-background);
+    border-color: var(--color-primary);
+}
+
+.popupBody.form .is-invalid,
+.popupBody.form .is-invalid:hover {
+    border-color: var(--color-error);
+}
+
+.popupBody .formEmpty {
+    border-radius: var(--radius-card);
+}
+
+.popupBody textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.popupFooter {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    margin: 4px -24px 0;
+    padding: 16px 24px;
+    border-top: 1px solid var(--color-border);
+    background-color: var(--color-background);
+    border-radius: 0 0 14px 14px;
+}
+
+.popupFooter .btn {
+    margin-top: 0;
+}
+
+.popupFooter .unsaved {
+    margin-right: auto;
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+}
+
+@keyframes slideFromLeft {
+    from {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes fly {
+    0%   { transform: translateY(0) rotate(0deg); }
+    50%  { transform: translateY(-25px) rotate(-6deg); }
+    100% { transform: translateY(0) rotate(0deg); }
+}
+
+@keyframes display {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes skeleton {
+    from { background-position: 200% 0; }
+    to { background-position: -200% 0; }
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+
+@media (max-width: 768px) {
+    #loginPage {
+        flex-direction: column;
+    }
+
+    .loginLeftBloc {
+        flex: none;
+        padding: 2rem 1.5rem;
+    }
+
+    .loginRightBloc .card {
+        border: none;
+        box-shadow: none;
+        padding: 1rem 0;
+    }
+
+    .page {
+        flex-direction: column;
+    }
+
+    .leftBloc {
+        position: static;
+        width: auto;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .rightBloc {
+        padding: 24px 20px;
+    }
+
+    .gridContent {
+        grid-template-columns: 1fr;
+    }
+}
